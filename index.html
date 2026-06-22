@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For Roshi ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ffe6f0, #fff);
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    h2 {
+      color: #ff2f6e;
+    }
+
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d88;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      min-width: 280px;
+    }
+
+    button:hover {
+      background: #e6005c;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      max-width: 350px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 650px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎷 MUSIC (add your file as music.mp3) -->
+<audio id="bgmusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div id="app" class="card">
+  <h1>A Little Journey Through Us 💕</h1>
+  <p>Answer honestly, my love...</p>
+  <button onclick="startQuiz()">Begin ✨</button>
+</div>
+
+<script>
+let current = 0;
+
+/* 💖 FULL QUESTION SET */
+const questions = [
+
+  // 🌸 MULTIPLE CHOICE QUESTIONS (your exact ones)
+  {
+    type: "choice",
+    q: "Where did we have our first date?",
+    options: ["Subway", "Your house", "Cafe"]
+  },
+  {
+    type: "choice",
+    q: "Who said I love you first?",
+    options: ["You", "Me", "We were both dying to say it"]
+  },
+  {
+    type: "choice",
+    q: "What's our favorite thing to do together?",
+    options: [
+      "Well, if you pick this I know what you're thinking hehehe",
+      "Sleep, chill and eat",
+      "Doesn't matter, as long as I am with you"
+    ]
+  },
+  {
+    type: "choice",
+    q: "What about you makes me smile the most?",
+    options: [
+      "Your eyes",
+      "Your laugh",
+      "Your hugs",
+      "Your kisses",
+      "All of the above"
+    ]
+  },
+
+  // ✍️ TEXT QUESTIONS (your romantic ones)
+  {
+    type: "text",
+    q: "What is one dream or goal you’d love for us to pursue together?"
+  },
+  {
+    type: "text",
+    q: "What has been our best inside joke as a couple so far?"
+  },
+  {
+    type: "text",
+    q: "If we made a 'theme song' for our relationship, what would it be?"
+  },
+  {
+    type: "text",
+    q: "What is your favorite memory of us from this past year?"
+  },
+
+  // 💖 FINAL QUESTION
+  {
+    type: "choice",
+    q: "Do you wanna relive some of our favourite moments together??",
+    options: ["Yes ❤️", "Always ❤️", "Forever ❤️"]
+  }
+];
+
+/* 🚀 START */
+function startQuiz() {
+  document.getElementById("bgmusic").play().catch(()=>{});
+  showQuestion();
+}
+
+/* ❓ SHOW QUESTIONS */
+function showQuestion() {
+  let q = questions[current];
+
+  if (q.type === "text") {
+    document.getElementById("app").innerHTML = `
+      <div class="card">
+        <h2>${q.q}</h2>
+        <input type="text" placeholder="Type your answer here...">
+        <br><br>
+        <button onclick="nextQuestion()">Next 💕</button>
+      </div>
+    `;
+  } else {
+    document.getElementById("app").innerHTML = `
+      <div class="card">
+        <h2>${q.q}</h2>
+        ${q.options.map(opt =>
+          `<button onclick="nextQuestion()">${opt}</button>`
+        ).join("")}
+      </div>
+    `;
+  }
+}
+
+/* ➡️ NEXT */
+function nextQuestion() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showEnd();
+  }
+}
+
+/* 💖 FINAL SCREEN */
+function showEnd() {
+  document.getElementById("app").innerHTML = `
+    <div class="card">
+      <h1>Now… our story continues ❤️</h1>
+      <p>Every answer, every memory… it’s all us.</p>
+      <h2>I choose you. Always 💕</h2>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
